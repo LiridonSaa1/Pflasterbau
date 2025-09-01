@@ -9,7 +9,7 @@ export default function Hero() {
     <section 
       className="relative text-white h-screen flex items-center"
       style={{
-        backgroundImage: `linear-gradient(rgba(5, 0, 128, 0.6), rgba(5, 0, 128, 0.6)), url(${heroImage})`,
+        backgroundImage: `linear-gradient(rgba(5, 0, 128, 0.3), rgba(5, 0, 128, 0.3)), url(${heroImage})`,
         backgroundSize: 'cover',
         backgroundPosition: 'bottom',
         backgroundRepeat: 'no-repeat'

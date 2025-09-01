@@ -7,9 +7,9 @@ import heroImage from "@assets/image_1756727654982.jpg";
 export default function Hero() {
   return (
     <section 
-      className="relative text-white py-24 lg:py-32 min-h-[80vh] flex items-center"
+      className="relative text-white h-screen flex items-center"
       style={{
-        backgroundImage: `linear-gradient(rgba(5, 0, 128, 0.7), rgba(5, 0, 128, 0.7)), url(${heroImage})`,
+        backgroundImage: `linear-gradient(rgba(5, 0, 128, 0.6), rgba(5, 0, 128, 0.6)), url(${heroImage})`,
         backgroundSize: 'cover',
         backgroundPosition: 'center',
         backgroundRepeat: 'no-repeat'

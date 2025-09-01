@@ -11,7 +11,7 @@ export default function Hero() {
       style={{
         backgroundImage: `linear-gradient(rgba(5, 0, 128, 0.6), rgba(5, 0, 128, 0.6)), url(${heroImage})`,
         backgroundSize: 'cover',
-        backgroundPosition: 'center',
+        backgroundPosition: 'bottom',
         backgroundRepeat: 'no-repeat'
       }}
     >

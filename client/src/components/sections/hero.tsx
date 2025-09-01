@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
-import { Calculator, Phone, Award } from "lucide-react";
+import { Calculator, Phone, ChevronDown } from "lucide-react";
 
 import heroImage from "@assets/image_1756727654982.jpg";
 
@@ -19,9 +19,7 @@ export default function Hero() {
         <div className="text-center max-w-4xl mx-auto">
           <div className="animate-fade-in">
             <h1 className="text-4xl lg:text-6xl font-bold leading-tight mb-6">
-              Professionelle 
-              <span className="text-accent"> Pflasterarbeiten</span> 
-              seit 2007
+              <span className="text-accent">Herzlich Willkommen</span>
             </h1>
             <p className="text-xl text-gray-100 mb-8 leading-relaxed max-w-3xl mx-auto">
               Ihr zuverlässiger Partner für Pflasterbau und Natursteinarbeiten in Tettnang und Umgebung. 
@@ -49,17 +47,13 @@ export default function Hero() {
               </Button>
             </div>
           </div>
-          
-          <div className="mt-16">
-            <div className="inline-flex items-center space-x-4 bg-white/10 backdrop-blur-sm p-6 rounded-xl">
-              <div className="w-12 h-12 bg-accent rounded-full flex items-center justify-center">
-                <Award className="text-white text-xl" />
-              </div>
-              <div>
-                <p className="text-2xl font-bold text-white">18+</p>
-                <p className="text-sm text-gray-200">Jahre Erfahrung</p>
-              </div>
-            </div>
+        </div>
+
+        {/* Scroll down indicator */}
+        <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+          <div className="flex flex-col items-center">
+            <ChevronDown className="h-8 w-8 text-white/80" />
+            <div className="w-px h-12 bg-white/40 mt-2"></div>
           </div>
         </div>
       </div>

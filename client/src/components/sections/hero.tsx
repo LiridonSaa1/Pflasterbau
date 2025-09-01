@@ -2,7 +2,7 @@ import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
 import { Calculator, Phone, Award } from "lucide-react";
 
-import heroImage from "@assets/videoframe_3599_1756727488750.png";
+import heroImage from "@assets/image_1756727654982.jpg";
 
 export default function Hero() {
   return (

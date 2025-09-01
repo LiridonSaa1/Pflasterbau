@@ -26,99 +26,102 @@ export default function Header() {
   ];
 
   return (
-    <header className={`sticky top-0 z-50 transition-all duration-300 ${
+    <header className={`fixed top-0 w-full z-50 transition-all duration-500 ${
       isScrolled 
-        ? "bg-white shadow-lg border-b border-border" 
+        ? "bg-white/95 backdrop-blur-md shadow-lg border-b border-border" 
         : "bg-transparent"
     }`}>
       <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-20">
-          <Link href="/" className="flex items-center space-x-2" data-testid="logo-link">
-            <div className={`w-12 h-12 rounded-lg flex items-center justify-center transition-colors ${
-              isScrolled ? "bg-primary" : "bg-white/20 backdrop-blur-sm"
+        <div className="flex justify-between items-center h-16">
+          <Link href="/" className="flex items-center space-x-3" data-testid="logo-link">
+            <div className={`transition-all duration-300 ${
+              isScrolled ? "text-primary" : "text-white"
             }`}>
-              <Hammer className={`text-xl ${
-                isScrolled ? "text-primary-foreground" : "text-white"
-              }`} />
+              <Hammer className="text-2xl" />
             </div>
-            <div>
-              <h1 className={`text-2xl font-bold transition-colors ${
+            <div className={`transition-all duration-300 ${isScrolled ? "" : "hidden sm:block"}`}>
+              <h1 className={`text-xl font-bold transition-colors ${
                 isScrolled ? "text-foreground" : "text-white"
               }`}>Pflasterbau Tettnang</h1>
-              <p className={`text-sm transition-colors ${
-                isScrolled ? "text-muted-foreground" : "text-gray-200"
-              }`}>Seit 2007</p>
             </div>
           </Link>
           
           {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center space-x-8">
+          <div className="hidden lg:flex items-center space-x-8">
             {navigation.map((item) => (
               <Link 
                 key={item.name}
                 href={item.href}
-                className={`font-medium transition-colors ${
+                className={`font-medium text-sm uppercase tracking-wide transition-all duration-300 ${
                   location === item.href 
-                    ? (isScrolled ? "text-primary" : "text-accent") 
-                    : (isScrolled ? "text-foreground hover:text-primary" : "text-white hover:text-accent")
+                    ? (isScrolled ? "text-primary border-b-2 border-primary pb-1" : "text-white border-b-2 border-white pb-1") 
+                    : (isScrolled ? "text-gray-600 hover:text-primary" : "text-white/90 hover:text-white")
                 }`}
                 data-testid={`nav-${item.name.toLowerCase()}`}
               >
                 {item.name}
               </Link>
             ))}
-            <Link href="/contact">
+          </div>
+
+          <div className="flex items-center space-x-4">
+            <Link href="/contact" className="hidden sm:block">
               <Button 
-                className={isScrolled ? "" : "bg-white/20 backdrop-blur-sm text-white border-white/30 hover:bg-white hover:text-primary"}
+                size="sm"
+                className={`transition-all duration-300 ${
+                  isScrolled 
+                    ? "bg-primary hover:bg-primary/90 text-white" 
+                    : "bg-white/20 backdrop-blur-sm text-white border-white/40 hover:bg-white hover:text-primary"
+                }`}
                 variant={isScrolled ? "default" : "outline"}
                 data-testid="contact-button"
               >
                 Kontakt
               </Button>
             </Link>
-          </div>
-          
-          {/* Mobile Navigation */}
-          <Sheet open={isOpen} onOpenChange={setIsOpen}>
-            <SheetTrigger asChild>
-              <Button 
-                variant="outline" 
-                size="icon" 
-                className={`md:hidden ${
-                  isScrolled 
-                    ? "" 
-                    : "bg-white/20 backdrop-blur-sm border-white/30 text-white hover:bg-white hover:text-primary"
-                }`}
-                data-testid="mobile-menu-trigger"
-              >
-                <Menu className="h-6 w-6" />
-              </Button>
-            </SheetTrigger>
-            <SheetContent side="right" className="w-[300px]">
-              <div className="flex flex-col space-y-4 mt-8">
-                {navigation.map((item) => (
-                  <Link 
-                    key={item.name}
-                    href={item.href}
-                    className={`text-lg font-medium transition-colors ${
-                      location === item.href 
-                        ? "text-primary" 
-                        : "text-foreground hover:text-primary"
-                    }`}
-                    onClick={() => setIsOpen(false)}
-                    data-testid={`mobile-nav-${item.name.toLowerCase()}`}
-                  >
-                    {item.name}
+            
+            {/* Mobile Navigation */}
+            <Sheet open={isOpen} onOpenChange={setIsOpen}>
+              <SheetTrigger asChild>
+                <Button 
+                  variant="ghost" 
+                  size="sm" 
+                  className={`lg:hidden p-2 ${
+                    isScrolled 
+                      ? "text-gray-600 hover:text-primary hover:bg-gray-100" 
+                      : "text-white hover:text-white hover:bg-white/20"
+                  }`}
+                  data-testid="mobile-menu-trigger"
+                >
+                  <Menu className="h-5 w-5" />
+                </Button>
+              </SheetTrigger>
+              <SheetContent side="right" className="w-[300px]">
+                <div className="flex flex-col space-y-6 mt-8">
+                  {navigation.map((item) => (
+                    <Link 
+                      key={item.name}
+                      href={item.href}
+                      className={`text-lg font-medium transition-colors ${
+                        location === item.href 
+                          ? "text-primary border-l-4 border-primary pl-4" 
+                          : "text-foreground hover:text-primary pl-4"
+                      }`}
+                      onClick={() => setIsOpen(false)}
+                      data-testid={`mobile-nav-${item.name.toLowerCase()}`}
+                    >
+                      {item.name}
+                    </Link>
+                  ))}
+                  <Link href="/contact" onClick={() => setIsOpen(false)} className="pl-4">
+                    <Button className="w-full" data-testid="mobile-contact-button">
+                      Kontakt
+                    </Button>
                   </Link>
-                ))}
-                <Link href="/contact" onClick={() => setIsOpen(false)}>
-                  <Button className="w-full" data-testid="mobile-contact-button">
-                    Kontakt
-                  </Button>
-                </Link>
-              </div>
-            </SheetContent>
-          </Sheet>
+                </div>
+              </SheetContent>
+            </Sheet>
+          </div>
         </div>
       </nav>
     </header>
